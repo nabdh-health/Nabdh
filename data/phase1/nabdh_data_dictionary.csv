@@ -1,0 +1,37 @@
+﻿column,kind,type,example,description
+referral_id,Stored,Text,REF-2026-00421,"Unique referral number, ordered by referral date"
+patient_id,Stored,Text,P-482193,Random synthetic patient code (one per referral in the MVP)
+patient_age,Stored,Number,54,"Age in years, 0-95"
+age_group,Stored,Text,45-64,"Pediatric (0-17), 18-44, 45-64, 65+"
+gender,Stored,Text,Female,Male or Female
+region,Stored,Text,Riyadh,"Riyadh, Makkah, Eastern, Qassim, Asir"
+referring_facility,Stored,Text,PHC-RYD-03,Primary care clinic that sent the referral (40 clinics)
+receiving_hospital,Stored,Text,H-03,"Hospital that receives the referral (8 hospitals, H-01 to H-08)"
+specialty,Stored,Text,Orthopedics,One of 10 specialties
+priority,Stored,Text,Urgent,"Urgent, Semi-urgent, Routine"
+diagnosis_group,Stored,Text,Musculoskeletal system (M00-M99),ICD-10 chapter (about 1% left blank on purpose)
+referral_date,Stored,Date,2026-03-14,Date the referral was sent
+decision_date,Stored,Date,2026-03-16,Date it was accepted or rejected; blank if not yet decided
+decision_outcome,Stored,Text,Accepted,Accepted or Rejected; filled together with decision_date
+booking_date,Stored,Date,2026-03-18,Date the appointment was booked; blank if not booked
+appointment_date,Stored,Date,2026-04-02,Date of the booked appointment; blank if none
+closed_date,Stored,Date,2026-04-02,Date of the final outcome; blank while open. Completed/No-show = appointment_date; Rejected = decision_date; Cancelled = cancellation date
+status,Stored,Text,Completed,"Status on the data as-of date: Pending review, Accepted, Scheduled, Completed, No-show, Rejected, Cancelled"
+rejection_reason,Stored,Text,Incomplete information,Filled when rejected (about 3% left blank on purpose)
+days_to_decision,Stored (from own dates),Number,2,decision_date - referral_date
+wait_days,Stored (from own dates),Number,19,appointment_date - referral_date
+target_days,Formula (Settings),Number,3,"Target for the referral's priority, read from Settings"
+status_on_reporting_date,Formula (reporting date),Text,Scheduled,Five-step rule using only events on or before the reporting date
+open_stage,Formula (reporting date),Text,Awaiting review,"Awaiting review, Accepted awaiting appointment, Scheduled awaiting date, Closed, Not yet referred"
+is_open,Formula (reporting date),0/1,1,1 when the referral is open on the reporting date
+open_age_days,Formula (reporting date),Number,5,"Reporting date - referral_date, open referrals only"
+seen_in_period,"Formula (reporting date, period)",0/1,1,Completed or No-show with appointment_date in the period and on or before the reporting date
+wait_if_seen_in_period,Formula,Number,19,"wait_days when seen_in_period = 1 (KPIs 5, 6)"
+wait_ratio_if_seen_in_period,Formula,Number,0.63,wait_days / target_days when seen_in_period = 1
+within_target_if_seen,Formula,0/1,1,1 when wait_days <= target_days (KPI 7)
+decided_in_period,"Formula (reporting date, period)",0/1,1,decision_date in the period and on or before the reporting date (KPIs 2-4)
+days_to_decision_if_decided,Formula,Number,2,days_to_decision when decided_in_period = 1
+referred_in_period,"Formula (reporting date, period)",0/1,1,"referral_date in the period (KPIs 1, 10, 12)"
+is_overdue_urgent,Formula (reporting date),0/1,0,"A1: Urgent, open, open_age_days > urgent target"
+is_near_breach_urgent,Formula (reporting date),0/1,0,"A2: Urgent, open, age <= target and (age within near-breach window with no booking inside target, or booked for after the target)"
+wait_ratio,Formula (Settings),Number,0.63,wait_days / target_days for any referral with an appointment (used by A3)

@@ -1,0 +1,51 @@
+# NABDH - Netlify settings. Static site, no build step: Netlify publishes the site/ folder as committed.
+[build]
+  publish = "site"
+  command = ""
+
+# Security headers for every page.
+# The Content Security Policy allows only this site's own files, plus Google Fonts
+# (stylesheet from fonts.googleapis.com, font files from fonts.gstatic.com).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+# Caching: CSS, JavaScript and images are versioned with ?v= in the HTML, so they can be cached for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# HTML and data files are checked on every visit, so a new deploy shows at once.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/downloads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Disposition = "attachment"
+
+# Not-found page (Netlify also uses site/404.html automatically).
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

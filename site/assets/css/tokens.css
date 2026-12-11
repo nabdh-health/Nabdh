@@ -1,0 +1,43 @@
+/* NABDH design tokens: colours, type, spacing. Palette from the approved spec (Design direction). */
+:root {
+  /* Brand */
+  --forest: #1F3D2B;      /* Primary dark: navigation, headings, primary buttons */
+  --botanical: #2F5D45;   /* Primary: links, main chart series, active states */
+  --sage: #8FA98F;        /* Secondary: icons and decorative only (not for text) */
+  --sage-mist: #DCE5DA;   /* Tint: card highlights, selected filters */
+  --linen: #F7F5EF;       /* Page background */
+  --ink: #1C2321;         /* Body text */
+  --white: #FFFFFF;
+
+  /* Meaning (always paired with an icon and a word) */
+  --fern: #3E8E63;        /* Good / within target (decorative fill) */
+  --fern-text: #2E6B4A;   /* Darker fern for text on light backgrounds (AA) */
+  --amber: #D99A2B;       /* Warning fill */
+  --amber-text: #7A4F0A;  /* Text on amber tint (AA) */
+  --terracotta: #B8492F;  /* Critical */
+
+  /* Neutrals derived from ink */
+  --muted: #4A5550;       /* Secondary text, 7.1:1 on linen */
+  --line: #D9D6CC;        /* Subtle borders */
+  --surface: #FFFFFF;
+
+  /* Type */
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", "Geeza Pro", "Noto Sans Arabic", sans-serif;
+  --fs-0: 0.875rem;
+  --fs-1: 1rem;
+  --fs-2: 1.125rem;
+  --fs-3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-4: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  --fs-5: clamp(2.1rem, 1.6rem + 2.4vw, 3.5rem);
+
+  /* 8-pixel spacing scale */
+  --s-1: 0.5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2rem; --s-5: 3rem; --s-6: 4rem; --s-7: 6rem;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(28, 35, 33, 0.06);
+  --max: 72rem;
+  --focus: 3px solid var(--botanical);
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform · NABDH</title>
+<meta name="description" content="What NABDH does: a performance dashboard, intelligent alerts, rule-based recommendations and a Google Sheets, Make and Gmail integration.">
+<meta name="theme-color" content="#1F3D2B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NABDH">
+<meta property="og:title" content="Platform · NABDH">
+<meta property="og:description" content="What NABDH does: a performance dashboard, intelligent alerts, rule-based recommendations and a Google Sheets, Make and Gmail integration.">
+<meta property="og:image" content="/assets/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=3">
+<link rel="stylesheet" href="/assets/css/base.css?v=3">
+<link rel="stylesheet" href="/assets/css/components.css?v=3">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="container nav" aria-label="Main">
+    <a class="brand" href="/index.html"><img src="/assets/img/logo.svg" alt="" width="32" height="32"><span>NABDH</span><span class="ar" lang="ar">نبض</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list"><span class="nav-toggle-bars" aria-hidden="true"></span>Menu</button>
+    <ul class="nav-list" id="nav-list">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/platform.html" aria-current="page">Platform</a></li>
+      <li><a href="/dashboard.html">Dashboard<span class="soon">Soon</span></a></li>
+      <li><a href="/alerts.html">Alerts<span class="soon">Soon</span></a></li>
+      <li><a href="/methodology.html">Methodology</a></li>
+      <li><a href="/integration.html">Integration<span class="soon">Soon</span></a></li>
+      <li><a href="/about.html">About</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Platform</p>
+    <h1>Three working modules on one synthetic dataset</h1>
+    <p class="lead">The dashboard, the alert center and the recommendations all read the same synthetic dataset, and an email workflow carries the most urgent alert to a manager’s inbox.</p>
+  </div>
+</section>
+<div class="container">
+<section class="feature"><div><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><p class="eyebrow">Performance dashboard</p><h2>Know where the queue is stuck</h2><p>KPI cards, filters and charts that update together, so a manager can move from the network view to one specialty at one hospital.</p><ul><li>KPI cards: total referrals, median wait, % seen within target, overdue urgent referrals, open backlog and rejection rate, each with the change vs the previous month</li><li>Filters for date range, region, receiving hospital, specialty and priority</li><li>Volume trend, wait by specialty, target compliance, referral pipeline, bottleneck heatmap and backlog aging</li><li>A searchable referral explorer with overdue rows highlighted</li></ul><p class="muted">Coming in Phase 3. The values will match the Phase 1 KPI check exactly.</p></div><figure class="mock"><span class="mock-label">Design mock-up, not live data</span><svg viewBox="0 0 480 300" role="img" aria-labelledby="m1t"><title id="m1t">Design mock-up of the dashboard layout: four KPI cards, a trend chart and a bar chart. Not live data.</title>
+<rect x="0" y="0" width="480" height="300" rx="10" fill="#F7F5EF"/>
+<g fill="#FFFFFF" stroke="#D9D6CC"><rect x="16" y="16" width="104" height="58" rx="8"/><rect x="132" y="16" width="104" height="58" rx="8"/><rect x="248" y="16" width="104" height="58" rx="8"/><rect x="364" y="16" width="100" height="58" rx="8"/></g>
+<g fill="#DCE5DA"><rect x="28" y="28" width="50" height="7" rx="3"/><rect x="144" y="28" width="50" height="7" rx="3"/><rect x="260" y="28" width="50" height="7" rx="3"/><rect x="376" y="28" width="50" height="7" rx="3"/></g>
+<g fill="#1F3D2B"><rect x="28" y="44" width="64" height="16" rx="4"/><rect x="144" y="44" width="52" height="16" rx="4"/><rect x="260" y="44" width="58" height="16" rx="4"/></g><rect x="376" y="44" width="40" height="16" rx="4" fill="#B8492F"/>
+<rect x="16" y="88" width="272" height="196" rx="8" fill="#FFFFFF" stroke="#D9D6CC"/>
+<polyline points="32,240 64,222 96,230 128,200 160,208 192,180 224,190 256,160 272,168" fill="none" stroke="#2F5D45" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="32,256 64,250 96,252 128,240 160,244 192,232 224,236 256,222 272,226" fill="none" stroke="#8FA98F" stroke-width="3" stroke-linejoin="round"/>
+<rect x="32" y="104" width="120" height="8" rx="4" fill="#DCE5DA"/>
+<rect x="300" y="88" width="164" height="196" rx="8" fill="#FFFFFF" stroke="#D9D6CC"/>
+<rect x="316" y="104" width="90" height="8" rx="4" fill="#DCE5DA"/>
+<g fill="#2F5D45"><rect x="316" y="128" width="120" height="14" rx="3"/><rect x="316" y="152" width="96" height="14" rx="3"/><rect x="316" y="176" width="84" height="14" rx="3"/><rect x="316" y="200" width="70" height="14" rx="3"/><rect x="316" y="224" width="56" height="14" rx="3"/></g>
+<line x1="410" y1="122" x2="410" y2="246" stroke="#B8492F" stroke-width="2" stroke-dasharray="4 4"/>
+</svg></figure></section>
+<section class="feature"><figure class="mock"><span class="mock-label">Design mock-up, not live data</span><svg viewBox="0 0 480 300" role="img" aria-labelledby="m2t"><title id="m2t">Design mock-up of the alert center: alerts listed by severity, Critical first, then Warning and Info. Not live data.</title>
+<rect x="0" y="0" width="480" height="300" rx="10" fill="#F7F5EF"/>
+<g font-family="Inter, sans-serif" font-size="13" font-weight="700">
+<rect x="16" y="16" width="448" height="80" rx="8" fill="#FFFFFF" stroke="#D9D6CC"/><rect x="16" y="16" width="5" height="80" rx="2" fill="#B8492F"/>
+<rect x="34" y="30" width="86" height="22" rx="11" fill="#F6E1DB"/><circle cx="46" cy="41" r="7" fill="#B8492F"/><text x="44" y="45" fill="#FFFFFF" font-size="10">!</text><text x="58" y="46" fill="#8E3522">Critical</text>
+<rect x="34" y="62" width="250" height="8" rx="4" fill="#1F3D2B"/><rect x="34" y="78" width="180" height="7" rx="3" fill="#DCE5DA"/>
+<rect x="16" y="108" width="448" height="80" rx="8" fill="#FFFFFF" stroke="#D9D6CC"/><rect x="16" y="108" width="5" height="80" rx="2" fill="#D99A2B"/>
+<rect x="34" y="122" width="90" height="22" rx="11" fill="#FBF1DE"/><circle cx="46" cy="133" r="7" fill="#D99A2B"/><text x="42" y="137" fill="#1C2321" font-size="9">▲</text><text x="58" y="138" fill="#7A4F0A">Warning</text>
+<rect x="34" y="154" width="220" height="8" rx="4" fill="#1F3D2B"/><rect x="34" y="170" width="160" height="7" rx="3" fill="#DCE5DA"/>
+<rect x="16" y="200" width="448" height="80" rx="8" fill="#FFFFFF" stroke="#D9D6CC"/><rect x="16" y="200" width="5" height="80" rx="2" fill="#2F5D45"/>
+<rect x="34" y="214" width="66" height="22" rx="11" fill="#DCE5DA"/><circle cx="46" cy="225" r="7" fill="#2F5D45"/><text x="44" y="229" fill="#FFFFFF" font-size="10">i</text><text x="58" y="230" fill="#1F3D2B">Info</text>
+<rect x="34" y="246" width="240" height="8" rx="4" fill="#1F3D2B"/><rect x="34" y="262" width="150" height="7" rx="3" fill="#DCE5DA"/>
+</g></svg></figure><div><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><p class="eyebrow">Intelligent alerts</p><h2>Rules you can explain and defend</h2><p>Seven transparent rules check every referral and every specialty and hospital pair, then rank what they find by severity. A manager can always see exactly why an alert fired.</p><ul><li>A1 overdue urgent referral and A2 urgent referral near breach</li><li>A3 specialty bottleneck and A4 growing backlog</li><li>A5 slow triage, A6 referral quality issue and A7 no-show spike</li><li>Minimum sample sizes, so small numbers show “Not evaluated” instead of a false alarm</li></ul><p class="muted">Coming in Phase 4. Full rules are on the Methodology page.</p></div></section>
+<section class="feature"><div><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><p class="eyebrow">Recommendations</p><h2>One suggested action per alert</h2><p>Each alert carries one concrete, rule-based recommendation for the responsible manager. Recommendations are operational decision support, not instructions.</p><ul><li>Every recommendation is labelled “Suggested action for review”</li><li>NABDH never changes a referral’s clinical priority and never recommends transferring a specific patient</li><li>Any change to where or when a patient is seen stays a human decision</li></ul><p class="muted">Coming in Phase 4.</p></div><figure class="mock"><span class="mock-label">Design mock-up, not live data</span><svg viewBox="0 0 480 300" role="img" aria-labelledby="m3t"><title id="m3t">Design mock-up of a recommendation card labelled Suggested action for review, with the rule that fired and an acknowledge button. Not live data.</title>
+<rect x="0" y="0" width="480" height="300" rx="10" fill="#F7F5EF"/>
+<rect x="40" y="30" width="400" height="240" rx="12" fill="#FFFFFF" stroke="#D9D6CC"/>
+<g font-family="Inter, sans-serif">
+<text x="64" y="66" font-size="12" font-weight="700" fill="#2F5D45" letter-spacing="1">SUGGESTED ACTION FOR REVIEW</text>
+<rect x="64" y="84" width="300" height="10" rx="5" fill="#1F3D2B"/><rect x="64" y="104" width="260" height="10" rx="5" fill="#1F3D2B"/>
+<rect x="64" y="134" width="352" height="54" rx="8" fill="#DCE5DA"/>
+<text x="80" y="156" font-size="12" font-weight="700" fill="#1F3D2B">Why this alert fired</text>
+<rect x="80" y="166" width="220" height="7" rx="3" fill="#8FA98F"/>
+<rect x="64" y="214" width="150" height="36" rx="18" fill="#1F3D2B"/><text x="92" y="237" font-size="13" font-weight="600" fill="#FFFFFF">Acknowledge</text>
+<rect x="226" y="214" width="120" height="36" rx="18" fill="#FFFFFF" stroke="#1F3D2B"/><text x="252" y="237" font-size="13" font-weight="600" fill="#1F3D2B">See rule</text>
+</g></svg></figure></section>
+<section class="feature"><figure class="mock"><span class="mock-label">Design mock-up, not live data</span><svg viewBox="0 0 480 300" role="img" aria-labelledby="m4t"><title id="m4t">Design mock-up of the integration flow: a Google Sheet of referrals feeds Make scenarios, which send Gmail alerts and write to an alert log. Not live data.</title>
+<rect x="0" y="0" width="480" height="300" rx="10" fill="#F7F5EF"/>
+<g font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1F3D2B" text-anchor="middle">
+<rect x="20" y="110" width="120" height="80" rx="12" fill="#FFFFFF" stroke="#2F5D45" stroke-width="2"/><text x="80" y="146">Google</text><text x="80" y="164">Sheets</text>
+<rect x="180" y="110" width="120" height="80" rx="12" fill="#1F3D2B"/><text x="240" y="155" fill="#FFFFFF">Make</text>
+<rect x="340" y="50" width="120" height="70" rx="12" fill="#FFFFFF" stroke="#2F5D45" stroke-width="2"/><text x="400" y="90">Gmail alert</text>
+<rect x="340" y="180" width="120" height="70" rx="12" fill="#FFFFFF" stroke="#2F5D45" stroke-width="2"/><text x="400" y="220">Alert log</text>
+</g>
+<g fill="none" stroke="#8FA98F" stroke-width="3" stroke-linecap="round"><path d="M140 150h36"/><path d="M300 140c20 0 20-55 36-55"/><path d="M300 160c20 0 20 55 36 55"/></g>
+<g fill="#8FA98F"><path d="M176 144l8 6-8 6z"/><path d="M336 79l8 6-8 6z"/><path d="M336 209l8 6-8 6z"/></g>
+</svg></figure><div><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="7" height="7" rx="1.5"/><rect x="15" y="14" width="7" height="7" rx="1.5"/><path d="M9 6.5h4a3 3 0 0 1 3 3V14"/></svg></div><p class="eyebrow">Integration</p><h2>Overdue urgent referrals reach the inbox</h2><p>A Google Sheet of incoming referrals, two Make scenarios and Gmail turn the A1 rule into real emails, and a log sheet records every email sent.</p><ul><li>Scenario 1: an instant notice for each new urgent referral</li><li>Scenario 2: a daily overdue digest at 7:00 Riyadh time</li><li>The demo sends emails only to the project owner’s own address, and every referral is synthetic</li></ul><p class="muted">Coming in Phase 5, with screenshots as evidence.</p></div></section>
+</div>
+<section class="section">
+  <div class="container">
+    <div class="callout">
+      <p class="callout-title">Synthetic data, illustrative targets</p>
+      <p>Every referral in NABDH is synthetic. The waiting-time targets (Urgent 3 days, Semi-urgent 14 days, Routine 30 days) are configurable, illustrative targets for this synthetic dataset only, not official Saudi Ministry of Health standards.</p>
+    </div>
+    <div class="actions"><a class="btn btn-primary" href="/methodology.html">See how every number is calculated</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand">NABDH <span class="ar" lang="ar">نبض</span></p>
+      <p>A healthcare intelligence platform for referral and waiting-time performance. Built as part of an AI learning challenge.</p>
+    </div>
+    <div>
+      <p class="synthetic-notice"><strong>Synthetic data only.</strong> No real patient, person or facility appears on this site. Waiting-time targets are illustrative, not Saudi Ministry of Health (MOH) standards.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="/platform.html">Platform</a></li>
+        <li><a href="/methodology.html">Methodology</a></li>
+        <li><a href="/about.html">About the project</a></li>
+        <li><a href="https://github.com/nabdh-health/nabdh">Source code on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">NABDH is a learning project and a public demo. It is not a medical device and gives no clinical advice.</div>
+</footer>
+<script src="/assets/js/nav.js?v=3"></script>
+</body>
+</html>

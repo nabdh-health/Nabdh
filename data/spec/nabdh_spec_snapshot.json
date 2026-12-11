@@ -1,0 +1,1469 @@
+{
+ "_about": "Verbatim text export of the approved NABDH product specification. Used by scripts/build_site_data.py as the only source of KPI, alert and methodology wording. Do not edit by hand; re-export if the spec changes.",
+ "document": "NABDH product specification and MVP plan",
+ "approved": "2026-12-11",
+ "revision": 36,
+ "exported": "2026-12-11",
+ "export_method": "Claude Docs read (view) of the approved spec, converted with scripts/extract_spec_snapshot.py",
+ "source_xml_sha256": "97cf62b46b6029780b6b2e9907c6e0b67bbf8d84623a31ccab91d92c9b325fcd",
+ "blocks": [
+  {
+   "h": "NABDH product specification and MVP plan",
+   "level": "1"
+  },
+  {
+   "p": "·",
+   "section": "NABDH product specification and MVP plan"
+  },
+  {
+   "h": "Summary",
+   "level": "2"
+  },
+  {
+   "p": "NABDH (نبض, \"pulse\") is a healthcare intelligence platform that shows hospital teams where referrals are waiting too long, flags overdue urgent referrals, and recommends what to do next. The MVP covers referral and waiting-time performance only, built on a synthetic dataset of about 10,000 referrals.",
+   "section": "Summary"
+  },
+  {
+   "p": "The problem. Referral delays are usually discovered late, in monthly reports, after an urgent patient has already waited too long. Teams see totals, not the specific specialty, hospital or step where the queue is stuck.",
+   "section": "Summary"
+  },
+  {
+   "p": "The promise. One screen that answers three questions every morning: Which urgent referrals are overdue right now? Where is the bottleneck? What should we do about it?",
+   "section": "Summary"
+  },
+  {
+   "p": "Three deliverables this plan covers:",
+   "section": "Summary"
+  },
+  {
+   "list": [
+    "A polished, responsive, publicly deployed website with the interactive dashboard inside it.",
+    "A synthetic referral dataset (about 10,000 records, no real patient data) with documented KPI calculations.",
+    "A working alert workflow using Google Sheets, Make and Gmail, with screenshots as evidence."
+   ],
+   "section": "Summary"
+  },
+  {
+   "h": "Users and scope",
+   "level": "2"
+  },
+  {
+   "p": "The MVP serves four user groups, and every screen is designed around one question each of them asks.",
+   "section": "Users and scope"
+  },
+  {
+   "table": [
+    [
+     "User",
+     "What they need from NABDH",
+     "Question they ask"
+    ],
+    [
+     "Hospital operations manager",
+     "Daily view of queues and overdue cases, clear actions",
+     "Which urgent referrals need escalation today?"
+    ],
+    [
+     "Health Information Management (HIM) department",
+     "Complete, consistent referral records and correct data definitions",
+     "Is the data complete, and are the KPIs calculated correctly?"
+    ],
+    [
+     "Quality team",
+     "Performance against waiting-time targets, trends over time",
+     "Are we meeting targets, and is it improving?"
+    ],
+    [
+     "Healthcare performance analyst",
+     "Filters, breakdowns and exportable data",
+     "Which specialty and hospital drive the delay?"
+    ]
+   ],
+   "section": "Users and scope"
+  },
+  {
+   "p": "In scope for the MVP",
+   "section": "Users and scope"
+  },
+  {
+   "list": [
+    "Referral volume, status and waiting-time KPIs, filterable by month, region, hospital, specialty and priority.",
+    "An alert center that detects overdue urgent referrals and operational bottlenecks.",
+    "Rule-based recommendations attached to each alert.",
+    "A methodology page that documents the dataset and every KPI formula.",
+    "An email alert workflow (Google Sheets, Make, Gmail)."
+   ],
+   "section": "Users and scope"
+  },
+  {
+   "p": "Not in the MVP (non-goals)",
+   "section": "Users and scope"
+  },
+  {
+   "list": [
+    "Real patient data, EHR (electronic health record) connections, or anything that needs ethics approval.",
+    "User accounts and logins. The site is a public demo.",
+    "Machine-learning predictions. Alerts use transparent rules you can explain and defend; AI-written summaries are an optional later phase.",
+    "Other domains (beds, emergency department, finance). They can follow once referrals work."
+   ],
+   "section": "Users and scope"
+  },
+  {
+   "h": "Website structure",
+   "level": "2"
+  },
+  {
+   "p": "The site has seven pages: four tell the NABDH story and three carry the working product. Every page works on an iPad and a phone first, then scales up to desktop.",
+   "section": "Website structure"
+  },
+  {
+   "table": [
+    [
+     "Page",
+     "Purpose",
+     "Main content"
+    ],
+    [
+     "Home",
+     "First impression and story",
+     "Hero with the NABDH promise, three headline KPIs from the dataset, the problem, how it works in three steps, call to open the dashboard"
+    ],
+    [
+     "Platform",
+     "What the product does",
+     "Feature sections: performance dashboard, intelligent alerts, recommendations, integration; screenshots of each"
+    ],
+    [
+     "Dashboard",
+     "The working analytics",
+     "KPI cards, filters, charts, referral explorer table (see MVP features)"
+    ],
+    [
+     "Alerts",
+     "The alert center",
+     "Active alerts sorted by severity, each with its rule, the affected referrals and a recommendation"
+    ],
+    [
+     "Methodology",
+     "Proof that the numbers are right",
+     "Dataset design, data dictionary, KPI formulas with Arabic KPI names and clear Arabic explanations, alert rules, the \"synthetic data only\" statement, download link for the CSV"
+    ],
+    [
+     "Integration",
+     "Evidence of the automation",
+     "Workflow diagram, step-by-step description, the screenshots from Google Sheets, Make and Gmail"
+    ],
+    [
+     "About",
+     "The project and you",
+     "The AI learning challenge, your role and background, tools used, contact link"
+    ]
+   ],
+   "section": "Website structure"
+  },
+  {
+   "p": "A persistent top navigation holds these pages; on small screens it collapses into a menu. A footer on every page states that all data is synthetic.",
+   "section": "Website structure"
+  },
+  {
+   "h": "MVP features",
+   "level": "2"
+  },
+  {
+   "p": "The MVP has three working modules, the dashboard, the alert center and the recommendations, all reading the same synthetic dataset.",
+   "section": "MVP features"
+  },
+  {
+   "table": [
+    [
+     "#",
+     "Feature",
+     "What it shows or does",
+     "Priority"
+    ],
+    [
+     "1",
+     "KPI cards",
+     "Total referrals, median wait, % seen within target, overdue urgent referrals, open backlog, rejection rate; each with change vs previous month",
+     "Must"
+    ],
+    [
+     "2",
+     "Filters",
+     "Date range, region, receiving hospital, specialty, priority; every chart and card updates together",
+     "Must"
+    ],
+    [
+     "3",
+     "Volume trend",
+     "Monthly referrals by priority, line chart",
+     "Must"
+    ],
+    [
+     "4",
+     "Wait by specialty",
+     "Median and 90th-percentile wait per specialty against its target",
+     "Must"
+    ],
+    [
+     "5",
+     "Target compliance",
+     "% seen within target by priority and by hospital",
+     "Must"
+    ],
+    [
+     "6",
+     "Referral pipeline",
+     "Funnel from received, accepted, scheduled, to completed, with drop-off at each step",
+     "Must"
+    ],
+    [
+     "7",
+     "Bottleneck heatmap",
+     "Specialty × hospital grid coloured by median wait, so the slowest combination stands out",
+     "Must"
+    ],
+    [
+     "8",
+     "Backlog aging",
+     "Open referrals by age bucket and backlog stage (0–7, 8–14, 15–30, 31–60, 60+ days)",
+     "Must"
+    ],
+    [
+     "9",
+     "Alert center",
+     "Active alerts by severity (critical, warning, info), each with its rule and affected referrals",
+     "Must"
+    ],
+    [
+     "10",
+     "Recommendations",
+     "One concrete action per alert, generated from rules (see Alert rules)",
+     "Must"
+    ],
+    [
+     "11",
+     "Referral explorer",
+     "Searchable, sortable table of referrals with overdue rows highlighted",
+     "Should"
+    ],
+    [
+     "12",
+     "Export",
+     "Download filtered referrals as CSV",
+     "Should"
+    ],
+    [
+     "13",
+     "Arabic interface (RTL)",
+     "Arabic labels and right-to-left layout",
+     "Future enhancement"
+    ],
+    [
+     "14",
+     "AI insight summary",
+     "A short written summary of the month's performance",
+     "Later phase"
+    ]
+   ],
+   "section": "MVP features"
+  },
+  {
+   "h": "Synthetic dataset design",
+   "level": "2"
+  },
+  {
+   "p": "The dataset holds 10,000 synthetic referrals over 12 months (1 Dec 2025 to 30 Nov 2026), and a data as-of date of 30 Nov 2026, which is also the MVP's fixed reporting date, so some referrals are still open. No real person, patient or facility appears in it.",
+   "section": "Synthetic dataset design"
+  },
+  {
+   "p": "How it is made. I generate it with a script using a fixed random seed, so the same file can be rebuilt exactly. You receive it as a CSV and as a Google Sheet, so you never need a terminal. Hospital and clinic names are codes (H-01 to H-08, PHC-RYD-01), and patient IDs are random (P-004821).",
+   "section": "Synthetic dataset design"
+  },
+  {
+   "p": "Data dictionary (قاموس البيانات)",
+   "section": "Synthetic dataset design"
+  },
+  {
+   "table": [
+    [
+     "Column",
+     "Type",
+     "Example",
+     "Description"
+    ],
+    [
+     "referral_id",
+     "Text",
+     "REF-2026-00421",
+     "Unique referral number"
+    ],
+    [
+     "patient_id",
+     "Text",
+     "P-004821",
+     "Synthetic patient code"
+    ],
+    [
+     "patient_age",
+     "Number",
+     "54",
+     "Age in years, 0–95"
+    ],
+    [
+     "age_group",
+     "Text",
+     "45–64",
+     "Pediatric, 18–44, 45–64, 65+"
+    ],
+    [
+     "gender",
+     "Text",
+     "Female",
+     "Male or Female"
+    ],
+    [
+     "region",
+     "Text",
+     "Riyadh",
+     "Riyadh, Makkah, Eastern, Qassim, Asir"
+    ],
+    [
+     "referring_facility",
+     "Text",
+     "PHC-RYD-03",
+     "Primary care center that sent the referral (about 40 clinics)"
+    ],
+    [
+     "receiving_hospital",
+     "Text",
+     "H-03",
+     "Hospital that receives it (8 hospitals)"
+    ],
+    [
+     "specialty",
+     "Text",
+     "Orthopedics",
+     "One of 10 specialties"
+    ],
+    [
+     "priority",
+     "Text",
+     "Urgent",
+     "Urgent, Semi-urgent, Routine"
+    ],
+    [
+     "diagnosis_group",
+     "Text",
+     "Musculoskeletal",
+     "ICD-10 chapter name"
+    ],
+    [
+     "referral_date",
+     "Date",
+     "2026-03-14",
+     "Date the referral was sent"
+    ],
+    [
+     "decision_date",
+     "Date",
+     "2026-03-16",
+     "Date it was accepted or rejected (blank if not yet decided); the result is in decision_outcome (Accepted or Rejected)"
+    ],
+    [
+     "booking_date",
+     "Date",
+     "2026-03-18",
+     "Date the appointment was booked (blank if not booked)"
+    ],
+    [
+     "appointment_date",
+     "Date",
+     "2026-04-02",
+     "Date of the booked appointment (blank if none)"
+    ],
+    [
+     "closed_date",
+     "Date",
+     "2026-04-02",
+     "Date the referral reached its final outcome (blank if still open)"
+    ],
+    [
+     "status",
+     "Text",
+     "Completed",
+     "Status on the data as-of date: Pending review, Accepted, Scheduled, Completed, No-show, Rejected, Cancelled"
+    ],
+    [
+     "rejection_reason",
+     "Text",
+     "Incomplete information",
+     "Filled only when rejected"
+    ]
+   ],
+   "section": "Synthetic dataset design"
+  },
+  {
+   "p": "Because every step has its own date, the status of any referral on any reporting date up to the data as-of date can be worked out from the dates alone. That is what makes the reporting date configurable.",
+   "section": "Synthetic dataset design"
+  },
+  {
+   "p": "Calculated columns come in two kinds, kept apart on purpose. Stored in the file, because they depend only on the referral's own dates: days_to_decision and wait_days. Calculated each time from the settings, because they depend on the reporting date or the targets: status_on_reporting_date, open_stage, open_age_days, target_days, within_target and is_overdue. Google Sheets and the website use the identical rule for each (see Reporting date and rolling periods).",
+   "section": "Synthetic dataset design"
+  },
+  {
+   "p": "Realistic distributions",
+   "section": "Synthetic dataset design"
+  },
+  {
+   "table": [
+    [
+     "Field",
+     "Planned split"
+    ],
+    [
+     "Priority",
+     "Urgent 15%, Semi-urgent 30%, Routine 55%"
+    ],
+    [
+     "Status",
+     "Generated result: Completed 79%, Rejected 6%, No-show 5%, Cancelled 4%, open 6.5% (Scheduled 3.3%, Pending review 1.6%, Accepted 1.6%), produced by realistic triage, booking and wait times rather than fixed shares"
+    ],
+    [
+     "Monthly volume",
+     "About 830 a month, with a dip in Ramadan and summer, and a rise in autumn"
+    ],
+    [
+     "Wait times",
+     "Skewed to the right (most short, a long tail), as real waiting lists are"
+    ]
+   ],
+   "section": "Synthetic dataset design"
+  },
+  {
+   "p": "Planted patterns. Real data hides problems; this data hides four on purpose so the alert system has something genuine to find, and you can explain each one in your presentation:",
+   "section": "Synthetic dataset design"
+  },
+  {
+   "list": [
+    "Orthopedics at H-03 has a priority-adjusted median wait about twice its target (a capacity bottleneck). It is also a high-volume service, so it clears the A3 minimum of 20 appointments in 90 days.",
+    "Ophthalmology referrals made from mid-June to August wait about three times longer than usual (a seasonal staffing gap). A3 detects it on a look-back reporting date such as 15 Sep 2026.",
+    "PHC-QSM-02 has a rejection rate about three times the network average, mostly for incomplete information (a referral-quality problem).",
+    "About 40 urgent referrals are still open past their target on the snapshot date (the overdue urgent list)."
+   ],
+   "section": "Synthetic dataset design"
+  },
+  {
+   "p": "Emergent signal (not planted). The generated data also produced one unplanned alert: Neurology backlog growth (A4 Warning, 24 to 40 open referrals). It comes from random variation and the autumn volume rise, meets every A4 threshold, and is documented separately from the four planted patterns. The open backlog share (6.5%) likewise comes from the generated timelines, not from fixed status percentages. Both were approved on 11 Dec 2026 and kept unchanged.",
+   "section": "Synthetic dataset design"
+  },
+  {
+   "p": "About 1% of optional fields are left blank so the Methodology page can show a simple data-quality check, which matters to an HIM audience.",
+   "section": "Synthetic dataset design"
+  },
+  {
+   "h": "KPI definitions",
+   "level": "2"
+  },
+  {
+   "p": "Twelve KPIs drive the dashboard; each has one formula, used the same way in the Google Sheet and on the website, so the numbers always match.",
+   "section": "KPI definitions"
+  },
+  {
+   "p": "Waiting-time targets (assumed for this project). Urgent 3 days, Semi-urgent 14 days, Routine 30 days. They are configurable, illustrative targets for this synthetic dataset only. They are not official Saudi Ministry of Health (MOH) standards. They live in one settings table that both the Google Sheet and the website read, so changing a target updates both.",
+   "section": "KPI definitions"
+  },
+  {
+   "p": "Terms used below. Reporting date S = the date the KPIs are calculated for, read from the settings table (fixed at 30 Nov 2026 in the MVP). Period = the date range chosen in the filters, by default the rolling 12 months ending on S. Decided = decision_date on or before S. Accepted = decided and not Rejected. All day counts are whole calendar days.",
+   "section": "KPI definitions"
+  },
+  {
+   "table": [
+    [
+     "#",
+     "KPI",
+     "المؤشر",
+     "Formula",
+     "Eligible referrals (denominator)",
+     "Date window"
+    ],
+    [
+     "1",
+     "Total referrals",
+     "إجمالي الإحالات",
+     "Count of referrals",
+     "All",
+     "referral_date in period"
+    ],
+    [
+     "2",
+     "Acceptance rate",
+     "معدل قبول الإحالات",
+     "Accepted ÷ decided × 100",
+     "Decided referrals",
+     "decision_date in period"
+    ],
+    [
+     "3",
+     "Rejection rate",
+     "معدل رفض الإحالات",
+     "Rejected ÷ decided × 100",
+     "Decided referrals",
+     "decision_date in period"
+    ],
+    [
+     "4",
+     "Median time to decision",
+     "الوسيط لزمن البت في الإحالة",
+     "Median of days_to_decision",
+     "Decided referrals",
+     "decision_date in period"
+    ],
+    [
+     "5",
+     "Median waiting time",
+     "الوسيط لمدة الانتظار",
+     "Median of wait_days (referral_date to appointment_date)",
+     "Completed or No-show: the appointment has already happened",
+     "appointment_date in period and on or before S"
+    ],
+    [
+     "6",
+     "90th-percentile wait",
+     "المئين التسعون لمدة الانتظار",
+     "90th percentile of wait_days",
+     "Same as KPI 5",
+     "Same as KPI 5"
+    ],
+    [
+     "7",
+     "% seen within target",
+     "نسبة المواعيد ضمن المدة المستهدفة",
+     "Referrals with wait_days ≤ target_days ÷ eligible × 100",
+     "Same as KPI 5, shown per priority",
+     "Same as KPI 5"
+    ],
+    [
+     "8",
+     "Open backlog",
+     "الإحالات المفتوحة",
+     "Awaiting review + awaiting appointment + booked, awaiting date",
+     "Open referrals (see backlog stages below)",
+     "Point in time at S"
+    ],
+    [
+     "9",
+     "Overdue urgent referrals",
+     "الإحالات العاجلة المتأخرة",
+     "Count of Urgent open referrals with open_age_days > Urgent target",
+     "Open urgent referrals, all three stages",
+     "Point in time at S"
+    ],
+    [
+     "10",
+     "Completion rate",
+     "معدل إكمال الإحالات",
+     "Completed ÷ total × 100",
+     "All",
+     "referral_date in period"
+    ],
+    [
+     "11",
+     "No-show rate",
+     "معدل عدم الحضور",
+     "No-show ÷ (Completed + No-show) × 100",
+     "Appointments already due; future appointments excluded",
+     "appointment_date in period and on or before S"
+    ],
+    [
+     "12",
+     "Cancellation rate",
+     "معدل الإلغاء",
+     "Cancelled ÷ total × 100",
+     "All",
+     "referral_date in period"
+    ]
+   ],
+   "section": "KPI definitions"
+  },
+  {
+   "p": "The other filters (region, hospital, specialty, priority) apply to every KPI, including the point-in-time ones.",
+   "section": "KPI definitions"
+  },
+  {
+   "p": "Why the median, not the average. Waiting times are skewed: a few very long waits pull the average up and make a typical patient's wait look worse than it is. The median (الوسيط) is the middle value, so it shows the typical experience, and the 90th percentile shows the long tail that the quality team must not ignore. Reporting both is standard practice and easy to defend.",
+   "section": "KPI definitions"
+  },
+  {
+   "p": "Why each KPI has its own date window. Each KPI is dated by the event it measures: decisions by decision_date, waits and no-shows by appointment_date, volume by referral_date. Otherwise a recent month would look artificially good, because its longest waits have not happened yet. Completion rate is the one exception: recent months are naturally lower, and the dashboard says so beside the chart.",
+   "section": "KPI definitions"
+  },
+  {
+   "p": "Open backlog stages (مراحل الإحالات المفتوحة). A referral stays in the backlog until the patient's appointment has happened or the referral is closed, so scheduled referrals still count.",
+   "section": "KPI definitions"
+  },
+  {
+   "table": [
+    [
+     "Stage on reporting date S",
+     "Status it matches",
+     "Rule, using dates only",
+     "Open?"
+    ],
+    [
+     "Awaiting review",
+     "Pending review",
+     "referral_date on or before S; decision_date blank or after S",
+     "Yes"
+    ],
+    [
+     "Accepted, awaiting appointment",
+     "Accepted",
+     "decision_date on or before S, outcome Accepted; booking_date blank or after S",
+     "Yes"
+    ],
+    [
+     "Scheduled, awaiting appointment date",
+     "Scheduled",
+     "booking_date on or before S; appointment_date after S",
+     "Yes"
+    ],
+    [
+     "Closed",
+     "Completed, No-show, Rejected, Cancelled",
+     "closed_date on or before S",
+     "No"
+    ]
+   ],
+   "section": "KPI definitions"
+  },
+  {
+   "p": "open_age_days = S − referral_date for every open stage, so an urgent referral booked for a date beyond its target still shows as overdue. Data-quality checks must all return zero: dates out of order (referral, decision, booking, appointment), a final status with no closed_date, or a status on the data as-of date that disagrees with the dates.",
+   "section": "KPI definitions"
+  },
+  {
+   "h": "How Google Sheets and the website stay identical",
+   "level": "3"
+  },
+  {
+   "p": "Both tools use the same rules, the same pre-calculated columns and the same statistics, and a check table proves they match before the dashboard is accepted.",
+   "section": "How Google Sheets and the website stay identical"
+  },
+  {
+   "list": [
+    "One rulebook. This KPI table is the single definition; the Methodology page publishes it word for word.",
+    "One settings table. Reporting date, data as-of date, targets, alert thresholds, default period and rounding are stored once and read by both. No date or target is typed inside a formula or in the website code.",
+    "Same inputs. Columns that depend only on a referral's own dates are stored in the file. Columns that depend on the reporting date or targets are calculated in both tools from the settings, using the rules written here.",
+    "Same statistics. Median of an even count = average of the two middle values (as Google Sheets MEDIAN does). The 90th percentile uses the same interpolation as Google Sheets PERCENTILE.INC.",
+    "Same rounding. Values are rounded to 1 decimal only when displayed.",
+    "Reconciliation check (المطابقة). A \"KPI check\" tab in the sheet lists all 12 KPIs for the full year and for three filter combinations: Urgent only; Orthopedics at H-03; Riyadh in Jul–Aug 2026. The dashboard must show identical values for all of them before phase 3 is done, and the check is re-run whenever a setting changes."
+   ],
+   "section": "How Google Sheets and the website stay identical"
+  },
+  {
+   "p": "Example in Google Sheets, KPI 5 for the full year: =MEDIAN(FILTER(wait_days, (status=\"Completed\")+(status=\"No-show\"), appointment_date>=start_date, appointment_date<=MIN(end_date, snapshot_date))).",
+   "section": "How Google Sheets and the website stay identical"
+  },
+  {
+   "h": "Reporting date and rolling periods",
+   "level": "2"
+  },
+  {
+   "p": "Every KPI, chart and alert takes the reporting date as an input. In the MVP that input is fixed at 30 Nov 2026 so every result can be reproduced, but the date lives only in the settings table, never inside a formula or the code.",
+   "section": "Reporting date and rolling periods"
+  },
+  {
+   "p": "Two dates in the settings table",
+   "section": "Reporting date and rolling periods"
+  },
+  {
+   "list": [
+    "data_as_of_date: the latest date the data covers. MVP: 30 Nov 2026.",
+    "reporting_date: the date KPIs are calculated for. It defaults to data_as_of_date and can be set earlier for a look-back report, never later. MVP: 30 Nov 2026, kept fixed."
+   ],
+   "section": "Reporting date and rolling periods"
+  },
+  {
+   "p": "Rolling periods, all ending on the reporting date R:",
+   "section": "Reporting date and rolling periods"
+  },
+  {
+   "table": [
+    [
+     "Period",
+     "Starts",
+     "Ends",
+     "Used for"
+    ],
+    [
+     "Rolling 12 months",
+     "R − 364 days",
+     "R",
+     "Default dashboard period"
+    ],
+    [
+     "Last 90 days",
+     "R − 89 days",
+     "R",
+     "Alerts A3, A6"
+    ],
+    [
+     "Last 30 days",
+     "R − 29 days",
+     "R",
+     "Alerts A5, A7"
+    ],
+    [
+     "Month to date",
+     "1st of R's month",
+     "R",
+     "KPI cards"
+    ],
+    [
+     "Previous full month",
+     "1st of the month before R's",
+     "Last day of that month",
+     "\"Change vs previous month\" on KPI cards, alert A4"
+    ],
+    [
+     "Custom",
+     "Chosen in filters",
+     "Chosen, no later than R",
+     "Analysis"
+    ]
+   ],
+   "section": "Reporting date and rolling periods"
+  },
+  {
+   "h": "Status on any reporting date",
+   "level": "3"
+  },
+  {
+   "p": "A referral's status on reporting date R is worked out only from events dated on or before R, so anything that happened after R cannot change a historical result.",
+   "section": "Status on any reporting date"
+  },
+  {
+   "p": "The rule, checked in this order (first match wins):",
+   "section": "Status on any reporting date"
+  },
+  {
+   "list": [
+    "referral_date after R: the referral does not exist yet and is left out.",
+    "closed_date on or before R: Closed, with its final status (Completed, No-show, Rejected or Cancelled).",
+    "booking_date on or before R: Scheduled, awaiting appointment date.",
+    "decision_date on or before R: Accepted, awaiting appointment.",
+    "Otherwise: Pending review, awaiting review."
+   ],
+   "section": "Status on any reporting date"
+  },
+  {
+   "p": "Step 4 is safe without checking the outcome, because a rejection closes the referral on its decision date, so a rejected referral is caught at step 2 on or after that date and at step 5 before it.",
+   "section": "Status on any reporting date"
+  },
+  {
+   "p": "Dates and fields this needs",
+   "section": "Status on any reporting date"
+  },
+  {
+   "table": [
+    [
+     "Field",
+     "Rule"
+    ],
+    [
+     "referral_date",
+     "Always filled"
+    ],
+    [
+     "decision_date, decision_outcome",
+     "Filled together or both blank; outcome is Accepted or Rejected"
+    ],
+    [
+     "booking_date",
+     "Only if accepted; on or after decision_date"
+    ],
+    [
+     "appointment_date",
+     "Only if booked; on or after booking_date"
+    ],
+    [
+     "closed_date",
+     "Filled for every final status, blank for open ones. Completed and No-show: equals appointment_date. Rejected: equals decision_date. Cancelled: the cancellation date, on or after referral_date"
+    ]
+   ],
+   "section": "Status on any reporting date"
+  },
+  {
+   "p": "decision_outcome is the one new column; it records the decision directly instead of inferring it from the final status. A built-in check confirms that, on the data as-of date, the rule returns exactly the stored status for all 10,000 rows.",
+   "section": "Status on any reporting date"
+  },
+  {
+   "p": "Worked example. Two referrals, viewed on different reporting dates.",
+   "section": "Status on any reporting date"
+  },
+  {
+   "table": [
+    [
+     "Referral",
+     "Its dates",
+     "R = 2 Mar",
+     "R = 4 Mar",
+     "R = 10 Mar",
+     "R = 20 Mar"
+    ],
+    [
+     "REF-A",
+     "Referred 1 Mar; accepted 3 Mar; booked 5 Mar; seen 20 Mar",
+     "Pending review (age 1)",
+     "Accepted, awaiting appointment (age 3)",
+     "Scheduled, awaiting date (age 9)",
+     "Completed"
+    ],
+    [
+     "REF-B",
+     "Referred 1 Mar; rejected 6 Mar",
+     "Pending review (age 1)",
+     "Pending review (age 3)",
+     "Rejected",
+     "Rejected"
+    ]
+   ],
+   "section": "Status on any reporting date"
+  },
+  {
+   "p": "On 4 Mar, REF-B is still Pending review even though it was later rejected: the 6 Mar rejection is after R, so it is ignored.",
+   "section": "Status on any reporting date"
+  },
+  {
+   "p": "MVP assumption. Each synthetic referral has at most one booking and no rescheduling, so these single date columns are enough. Real hospital data has rebookings and repeated status changes, so the future production design adds an event history table (referral_id, event_type, event_date), and the same rule reads the latest event on or before R.",
+   "section": "Status on any reporting date"
+  },
+  {
+   "h": "Synthetic MVP vs future production",
+   "level": "3"
+  },
+  {
+   "p": "The MVP builds only the left column. The right column is a design direction, so nothing in the MVP has to be rebuilt to get there.",
+   "section": "Synthetic MVP vs future production"
+  },
+  {
+   "table": [
+    [
+     "Area",
+     "Synthetic MVP (built now)",
+     "Future production (design only, not built)"
+    ],
+    [
+     "Data source",
+     "One synthetic file, 10,000 referrals, generated once",
+     "Regular extracts from hospital referral systems in the same columns"
+    ],
+    [
+     "Data as-of date",
+     "Fixed at 30 Nov 2026",
+     "Updated automatically by each data load"
+    ],
+    [
+     "Reporting date",
+     "Fixed at 30 Nov 2026 for reproducible results",
+     "Defaults to the latest data as-of date, so dashboards always show current data"
+    ],
+    [
+     "Refresh",
+     "Manual: rebuild the file and re-run the KPI check",
+     "Scheduled loads, then automatic recalculation, dashboard refresh and alert evaluation"
+    ],
+    [
+     "Storage",
+     "CSV, Google Sheet, data file published with the site",
+     "A secured database with access control and audit logs"
+    ],
+    [
+     "Alerts",
+     "Dashboard alerts on the fixed reporting date",
+     "Alerts re-evaluated after every load and sent to named role owners"
+    ],
+    [
+     "Governance",
+     "Synthetic data only, public demo",
+     "Hospital approval, Saudi Personal Data Protection Law (PDPL) compliance, de-identification and role-based access"
+    ]
+   ],
+   "section": "Synthetic MVP vs future production"
+  },
+  {
+   "p": "What keeps the upgrade simple",
+   "section": "Synthetic MVP vs future production"
+  },
+  {
+   "list": [
+    "Every calculation takes two inputs, the data and the settings, and nothing else.",
+    "The data dictionary works as a data contract (عقد البيانات): a real feed only has to supply the same columns.",
+    "Status on any date is worked out from the event dates, so a new extract recalculates everything with no manual edits.",
+    "Settings, rules and the KPI check stay the same; only the data source and the reporting date change."
+   ],
+   "section": "Synthetic MVP vs future production"
+  },
+  {
+   "p": "The live email workflow is the one exception to the fixed date: its referrals are entered live during the demo, so Make uses the real current date in Riyadh time.",
+   "section": "Synthetic MVP vs future production"
+  },
+  {
+   "h": "Alert rules and recommendations",
+   "level": "2"
+  },
+  {
+   "p": "The alert system is \"intelligent\" because it checks every referral and every specialty-hospital pair against clear rules each time the data refreshes, ranks what it finds by severity, and attaches an action. Rules are transparent on purpose: a manager can see exactly why an alert fired, which builds trust in a healthcare setting.",
+   "section": "Alert rules and recommendations"
+  },
+  {
+   "table": [
+    [
+     "#",
+     "Alert",
+     "Rule (when it fires)",
+     "Severity",
+     "Recommendation shown"
+    ],
+    [
+     "A1",
+     "Overdue urgent referral",
+     "Urgent, open in any backlog stage, open_age_days > 3 (4 days or more)",
+     "Critical",
+     "Escalate to the receiving department head for same-day review of the referral and the earliest available appointment"
+    ],
+    [
+     "A2",
+     "Urgent referral near breach",
+     "Urgent, open, open_age_days 3 or less, and either open_age_days is 2 or 3 with no appointment inside the target, or an appointment is booked for after the target date",
+     "Warning",
+     "Prioritise booking before the target date; confirm the appointment with the patient"
+    ],
+    [
+     "A3",
+     "Specialty bottleneck",
+     "For a hospital and specialty: median priority-adjusted wait ratio > 1.5, appointments in the last 90 days, at least 20 appointments",
+     "Critical if > 2.0, else Warning",
+     "Review clinic capacity with the department; consider extra sessions or wider booking options, subject to staffing, policy and management approval"
+    ],
+    [
+     "A4",
+     "Growing backlog",
+     "Open referrals for a specialty on R vs on the last day of the previous full month: up more than 20% and by at least 10, baseline at least 20",
+     "Warning",
+     "Review the pending-review queue and clinic capacity; consider a waiting-list validation exercise"
+    ],
+    [
+     "A5",
+     "Slow triage",
+     "Median time to decision > 2 days at a hospital, decisions in the last 30 days, at least 20 decisions",
+     "Warning",
+     "Review triage staffing; consider a daily triage slot or a backup reviewer"
+    ],
+    [
+     "A6",
+     "Referral quality issue",
+     "A clinic's rejection rate > 2 × the network rate, decisions in the last 90 days, at least 30 decisions and 5 rejections at the clinic",
+     "Info",
+     "Share the main rejection reasons with the clinic and offer a referral completeness checklist"
+    ],
+    [
+     "A7",
+     "No-show spike",
+     "No-show rate > 15% for a specialty, appointments due in the last 30 days, at least 30 appointments and 5 no-shows",
+     "Info",
+     "Review reminder and contact processes for that clinic, such as reminders before the appointment"
+    ]
+   ],
+   "section": "Alert rules and recommendations"
+  },
+  {
+   "p": "Responsible use (الاستخدام المسؤول). Recommendations are operational decision support for the responsible manager, not instructions. NABDH never changes a referral's clinical priority and never recommends transferring a specific patient. Any change to where or when a patient is seen stays a human decision, made by the clinical and operations teams within local policy, available capacity and the patient's agreement. Every recommendation is labelled \"Suggested action for review\".",
+   "section": "Alert rules and recommendations"
+  },
+  {
+   "h": "Alert rule details",
+   "level": "3"
+  },
+  {
+   "p": "A1 and A2 boundaries (urgent target T = 3 days). open_age_days is a whole number of days, so each age falls under exactly one rule. A1 and A2 can never fire for the same referral.",
+   "section": "Alert rule details"
+  },
+  {
+   "table": [
+    [
+     "open_age_days on R",
+     "Booked inside target?",
+     "Alert"
+    ],
+    [
+     "0 or 1",
+     "No booking, or booked inside target",
+     "None"
+    ],
+    [
+     "0 to 3",
+     "Booked for after the target date",
+     "A2, breach is certain unless rebooked"
+    ],
+    [
+     "2 or 3",
+     "No booking",
+     "A2"
+    ],
+    [
+     "2 or 3",
+     "Booked inside target",
+     "None, already on track"
+    ],
+    [
+     "4 or more",
+     "Any",
+     "A1"
+    ]
+   ],
+   "section": "Alert rule details"
+  },
+  {
+   "p": "Booked inside target = appointment_date − referral_date ≤ T. The near-breach window (1 day before T) is a setting, so it moves with the target.",
+   "section": "Alert rule details"
+  },
+  {
+   "p": "A3, how waits are compared to different targets. Each appointment is judged against its own priority's target before anything is combined. Its wait ratio = wait_days ÷ target_days, so a 6-day Urgent wait scores 2.0 and a 45-day Routine wait scores 1.5. A3 uses the median ratio for each hospital and specialty. This keeps your per-priority comparison but pools the three priorities, because about 10,000 referrals across 8 hospitals and 10 specialties give only about 10 referrals per hospital and specialty a month, too few to split three ways. Every A3 alert, and every \"Not evaluated\" row, displays the overall sample size (n) and the median ratio. It also shows a breakdown with the median wait in days and the count for each priority. A priority's median is shown when it has at least 10 appointments; below that the breakdown shows its count with \"fewer than 10\". This way users can see which priority is driving the alert.",
+   "section": "Alert rule details"
+  },
+  {
+   "p": "Minimum sample sizes. Below the minimum, an alert is not evaluated rather than fired or passed. For A6 and A7, a clinic or specialty that meets the record minimum but has fewer than 5 rejections or no-shows is evaluated and shows \"No alert: fewer than 5\", because it cannot reach the alert.",
+   "section": "Alert rule details"
+  },
+  {
+   "table": [
+    [
+     "Alert",
+     "Counted unit",
+     "Window",
+     "Minimum"
+    ],
+    [
+     "A3",
+     "Appointments that happened, per hospital and specialty",
+     "Last 90 days",
+     "20 appointments; 10 per priority for the breakdown"
+    ],
+    [
+     "A4",
+     "Open referrals per specialty at the baseline date",
+     "Last day of previous full month",
+     "Baseline of 20 open referrals"
+    ],
+    [
+     "A5",
+     "Decisions per hospital",
+     "Last 30 days",
+     "20 decisions"
+    ],
+    [
+     "A6",
+     "Decisions per clinic",
+     "Last 90 days",
+     "30 decisions and 5 rejections"
+    ],
+    [
+     "A7",
+     "Appointments due per specialty",
+     "Last 30 days",
+     "30 appointments and 5 no-shows"
+    ]
+   ],
+   "section": "Alert rule details"
+  },
+  {
+   "p": "When a baseline is zero, too small or missing",
+   "section": "Alert rule details"
+  },
+  {
+   "list": [
+    "Too small: shown as \"Not evaluated: fewer than N records\" in a separate list on the Alerts page, never as zero and never as passed.",
+    "Zero: a ratio against zero cannot be calculated (for example, a network rejection rate of 0%), so the alert is not evaluated. Nothing is ever divided by zero.",
+    "Missing: when a window or baseline date falls before the first date in the data (for example, a reporting date in Dec 2025 needs Nov 2025 as the previous month), the alert is not evaluated with the reason \"No baseline period in the data\"."
+   ],
+   "section": "Alert rule details"
+  },
+  {
+   "p": "All thresholds, windows and minimums are stored in the settings table.",
+   "section": "Alert rule details"
+  },
+  {
+   "p": "Each planted pattern in the dataset triggers at least one of these rules (Orthopedics at H-03 triggers A3, the PHC-QSM-02 clinic triggers A6, and the open urgent cases trigger A1 and A2), which proves the system works end to end.",
+   "section": "Alert rule details"
+  },
+  {
+   "p": "The same A1 rule also runs in the email workflow, so an overdue urgent referral reaches the manager's inbox without anyone opening the dashboard.",
+   "section": "Alert rule details"
+  },
+  {
+   "h": "Technology stack",
+   "level": "2"
+  },
+  {
+   "p": "The website is a static site (plain HTML, CSS and JavaScript) deployed on Netlify, because it has no server to manage, loads fast, and Netlify can be set up and checked entirely from Safari on your iPad.",
+   "section": "Technology stack"
+  },
+  {
+   "p": "The analytics path publishes numbers only after you have checked them in Google Sheets; the alert path runs live, and its screenshots become the website's Integration page.",
+   "section": "Technology stack"
+  },
+  {
+   "table": [
+    [
+     "Layer",
+     "Choice",
+     "Why this choice",
+     "Your part on the iPad"
+    ],
+    [
+     "Website",
+     "HTML, CSS, JavaScript, no framework",
+     "No build step (لا توجد مرحلة تجميع), easy to read and explain, works everywhere",
+     "Review pages in Safari"
+    ],
+    [
+     "Charts",
+     "Apache ECharts",
+     "Interactive, touch-friendly, has heatmaps and funnels built in, supports Arabic text",
+     "None"
+    ],
+    [
+     "Code storage",
+     "GitHub repository",
+     "Keeps every version (التحكم في الإصدارات, version control); I write and commit the code from here",
+     "Create a free account, connect it to Claude once"
+    ],
+    [
+     "Hosting",
+     "Netlify, connected to the GitHub repository",
+     "Free plan, public HTTPS link, optional custom domain; publishes the site from the main branch",
+     "Create a Netlify account, import the repository, test the link"
+    ],
+    [
+     "Dashboard data",
+     "Row-level referral data as a JSON file, bundled with the site",
+     "Filters need the individual rows; fast and reliable during a live demo; no API keys exposed",
+     "None"
+    ],
+    [
+     "Shared settings",
+     "One settings file with targets and alert thresholds",
+     "Google Sheets and the website read the same values",
+     "Change a target in one place"
+    ],
+    [
+     "Dataset and KPI workbook",
+     "Google Sheets",
+     "You can inspect, filter and recalculate every KPI with formulas",
+     "Import the CSV, check KPI formulas"
+    ],
+    [
+     "Automation",
+     "Make (free plan, 1,000 credits a month)",
+     "Visual drag-and-drop workflows that work in a browser",
+     "Build the scenario with my step-by-step guide"
+    ],
+    [
+     "Email",
+     "Gmail",
+     "Sends the alert emails through your own account",
+     "Connect Gmail inside Make"
+    ],
+    [
+     "Fonts",
+     "Google Fonts",
+     "Free, elegant, includes Arabic fonts",
+     "None"
+    ]
+   ],
+   "section": "Technology stack"
+  },
+  {
+   "p": "Netlify deployment rules. The repository is a complete Netlify project: the site files sit in one publish folder, and a netlify.toml file sets the publish folder, security headers and the 404 page, so Netlify needs no build command. Netlify's free plan has 300 credits and each production deploy costs 15, so about 20 production deploys. To stay inside that, I work on a separate branch and merge to the main branch only at each phase gate; only main is published. You can see credit use on the Netlify dashboard.",
+   "section": "Technology stack"
+  },
+  {
+   "p": "Alternative considered. A dashboard tool such as Looker Studio would be quicker for charts but cannot be styled to a premium SaaS look, and it would not count as your own website.",
+   "section": "Technology stack"
+  },
+  {
+   "p": "What happens on my side. I generate the dataset, write the code and push it to your GitHub repository; Netlify publishes it. You review each step on your iPad and approve it. Nothing is called deployed until we open the public Netlify link together and test it.",
+   "section": "Technology stack"
+  },
+  {
+   "h": "Google Sheets, Make and Gmail integration",
+   "level": "2"
+  },
+  {
+   "p": "The integration turns the A1 alert rule into real emails: two Make scenarios read a Google Sheet of incoming referrals and send Gmail alerts, and a log sheet records every email sent.",
+   "section": "Google Sheets, Make and Gmail integration"
+  },
+  {
+   "p": "Google Sheet \"NABDH Live Referrals\" with three tabs:",
+   "section": "Google Sheets, Make and Gmail integration"
+  },
+  {
+   "list": [
+    "Referrals: new referrals, same columns as the dataset. New rows come from a Google Form (easy to fill in on an iPad during the demo).",
+    "Alert log: one row per email sent: time, referral_id, alert type, recipient.",
+    "Settings: target days per priority and the alert recipient email, so rules can change without editing the scenario."
+   ],
+   "section": "Google Sheets, Make and Gmail integration"
+  },
+  {
+   "p": "Scenario 1, instant urgent notice. Watch new rows in Referrals. If priority is Urgent, send a Gmail email (\"New urgent referral REF-… to Orthopedics, H-03, target date …\") and add a row to Alert log.",
+   "section": "Google Sheets, Make and Gmail integration"
+  },
+  {
+   "p": "Scenario 2, daily overdue digest (ملخص يومي). Runs every morning at 7:00 Riyadh time. Finds urgent referrals still open after 3 days, combines them into one table, emails the digest with a recommendation for each, and logs it. If none are overdue, it sends nothing.",
+   "section": "Google Sheets, Make and Gmail integration"
+  },
+  {
+   "p": "The demo sends emails only to your own address, and every referral in the sheet is synthetic.",
+   "section": "Google Sheets, Make and Gmail integration"
+  },
+  {
+   "p": "Screenshots to capture as evidence",
+   "section": "Google Sheets, Make and Gmail integration"
+  },
+  {
+   "list": [
+    "Google Form and the Referrals tab with a new urgent row",
+    "Make scenario 1 canvas, and its run history showing success",
+    "The urgent-notice email in Gmail",
+    "Make scenario 2 canvas with its schedule setting",
+    "The daily digest email in Gmail",
+    "The Alert log tab filled in by the scenarios"
+   ],
+   "section": "Google Sheets, Make and Gmail integration"
+  },
+  {
+   "h": "Design direction",
+   "level": "2"
+  },
+  {
+   "p": "NABDH should feel like a calm, premium clinical product: botanical greens for the brand, warm cream backgrounds, and colour reserved for meaning, so a red alert is never lost among decorative colours.",
+   "section": "Design direction"
+  },
+  {
+   "table": [
+    [
+     "Role",
+     "Name",
+     "Hex",
+     "Use"
+    ],
+    [
+     "Primary dark",
+     "Forest",
+     "#1F3D2B",
+     "Navigation, headings, primary buttons"
+    ],
+    [
+     "Primary",
+     "Botanical",
+     "#2F5D45",
+     "Links, chart main series, active states"
+    ],
+    [
+     "Secondary",
+     "Sage",
+     "#8FA98F",
+     "Secondary chart series, icons"
+    ],
+    [
+     "Tint",
+     "Sage mist",
+     "#DCE5DA",
+     "Card highlights, selected filters"
+    ],
+    [
+     "Background",
+     "Linen",
+     "#F7F5EF",
+     "Page background"
+    ],
+    [
+     "Text",
+     "Ink",
+     "#1C2321",
+     "Body text"
+    ],
+    [
+     "Good",
+     "Fern",
+     "#3E8E63",
+     "Within target"
+    ],
+    [
+     "Warning",
+     "Amber",
+     "#D99A2B",
+     "Warning alerts, near breach"
+    ],
+    [
+     "Critical",
+     "Terracotta",
+     "#B8492F",
+     "Critical alerts, overdue"
+    ]
+   ],
+   "section": "Design direction"
+  },
+  {
+   "p": "Typography. Fraunces (an elegant serif) for headings, Inter for body text and numbers, and IBM Plex Sans Arabic for Arabic text. Numbers use tabular figures so KPI values line up.",
+   "section": "Design direction"
+  },
+  {
+   "p": "Layout. A clean card grid on an 8-pixel spacing scale, generous white space, soft 12-pixel corners and subtle borders instead of heavy shadows. Mobile first: on an iPad in portrait, KPI cards sit two per row and charts stack.",
+   "section": "Design direction"
+  },
+  {
+   "p": "Quality bar. Text meets WCAG AA contrast (معيار إمكانية الوصول), every chart has a plain-language title that states its finding, and every alert colour is paired with an icon and a word, so it still reads for colour-blind users.",
+   "section": "Design direction"
+  },
+  {
+   "h": "Implementation plan",
+   "level": "2"
+  },
+  {
+   "p": "The work runs in seven phases, one at a time, and each ends with a check you do on your iPad before the next one starts. Data comes first, because the website and the alerts both depend on numbers you have already verified.",
+   "section": "Implementation plan"
+  },
+  {
+   "table": [
+    [
+     "Phase",
+     "What gets built",
+     "What you do on the iPad",
+     "Done when"
+    ],
+    [
+     "0. Spec approval",
+     "This document",
+     "Read it and approve",
+     "Approved with refinements on 11 Dec 2026"
+    ],
+    [
+     "1. Dataset",
+     "10,000-row CSV, data dictionary, settings table, Google Sheet with calculated columns, KPI tab and KPI check tab",
+     "Import the file into Google Sheets, spot-check three KPIs with the formulas",
+     "Sheet KPIs follow the rulebook, the data-quality checks are zero, and the four planted patterns are visible"
+    ],
+    [
+     "2. Design and site shell",
+     "Design system, Home, Platform, Methodology and About pages, as a complete Netlify-ready project",
+     "Create GitHub and Netlify accounts, import the repository into Netlify, open the link",
+     "The public Netlify link opens correctly on your iPad and phone"
+    ],
+    [
+     "3. Dashboard",
+     "KPI cards, filters, seven charts, referral explorer",
+     "Test filters and charts by touch",
+     "All values in the KPI check tab match the dashboard exactly"
+    ],
+    [
+     "4. Alerts and recommendations",
+     "Alert center page and alert badges on the dashboard",
+     "Check each planted pattern produces its alert",
+     "All seven rules tested, each with a responsible, reviewable recommendation"
+    ],
+    [
+     "5. Integration",
+     "Google Form, live sheet, two Make scenarios, Gmail emails, Integration page",
+     "Build the scenarios in Make with my guide, take the screenshots",
+     "A test urgent referral produces an email and a log row, and screenshots are on the site"
+    ],
+    [
+     "6. Polish and presentation",
+     "Accessibility and speed checks, final copy, a demo script and talking points",
+     "Rehearse the demo",
+     "Final review passed on iPad, phone and desktop"
+    ]
+   ],
+   "section": "Implementation plan"
+  },
+  {
+   "p": "Phases 1 and 2 can overlap if you want to see the design early; everything else depends on the phase before it.",
+   "section": "Implementation plan"
+  },
+  {
+   "h": "Decisions",
+   "level": "2"
+  },
+  {
+   "p": "The spec was approved on 11 Dec 2026 with these decisions; the next step is your approval to start phase 1, the dataset.",
+   "section": "Decisions"
+  },
+  {
+   "table": [
+    [
+     "Topic",
+     "Decision"
+    ],
+    [
+     "Hosting",
+     "Netlify, deployed from the GitHub repository"
+    ],
+    [
+     "Language",
+     "English interface; Arabic KPI names and Arabic explanations on the Methodology page; full Arabic and RTL is a future enhancement"
+    ],
+    [
+     "Waiting-time targets",
+     "Urgent 3, Semi-urgent 14, Routine 30 days, configurable, illustrative, synthetic data only, not MOH standards"
+    ],
+    [
+     "Reporting date",
+     "Fixed at 30 Nov 2026 for the MVP and stored only in settings; calculations support any reporting date and rolling periods"
+    ],
+    [
+     "Production readiness",
+     "Designed for, not built: no real hospital integrations in the MVP"
+    ],
+    [
+     "Open backlog",
+     "Includes awaiting review, accepted awaiting appointment, and scheduled awaiting appointment date"
+    ],
+    [
+     "No-show rate",
+     "Only appointments dated on or before the reporting date"
+    ],
+    [
+     "Recommendations",
+     "Operational decision support for human review; no patient transfers or priority changes"
+    ],
+    [
+     "KPI consistency",
+     "Every KPI has a documented denominator, date window and eligibility rule; Sheets and dashboard must match exactly"
+    ],
+    [
+     "Saudi context",
+     "Saudi regions and Riyadh time"
+    ]
+   ],
+   "section": "Decisions"
+  },
+  {
+   "p": "Still open: whether you already have GitHub and Netlify accounts, and the challenge deadline, so I can size each phase.",
+   "section": "Decisions"
+  },
+  {
+   "h": "Sources",
+   "level": "2"
+  },
+  {
+   "list": [
+    "Make pricing: free plan includes 1,000 credits a month.",
+    "Netlify pricing: free plan has a 300-credit limit; production deploys cost 15 credits each."
+   ],
+   "section": "Sources"
+  }
+ ]
+}
