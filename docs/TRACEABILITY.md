@@ -9,6 +9,7 @@ Nothing on the website is written by hand where a definition, formula, number, t
 | File | Field | Exact source | Cross-check made by the build script |
 |---|---|---|---|
 | `kpi_definitions.json` | `name`, `name_ar`, `formula`, `denominator`, `date_window` for KPIs 1–12 | Spec, section "KPI definitions", KPI table | Arabic names must equal `AR` in `scripts/build_workbook.py`; each name must line up with its `engine.py` KPI key |
+| `kpi_definitions.json` | `explanation_ar` (measures, calculation, meaning) for KPIs 1–12 | `data/spec/arabic_kpi_explanations_rev2.json`: Arabic explanations, revision 2, approved by the project owner on 11 Dec 2026 | SHA-256 checked; each KPI's English and Arabic names must equal the spec; the targets quoted in KPIs 7 and 9 must equal the settings |
 | `kpi_definitions.json` | `terms` (reporting date S, period, decided, accepted) | Spec, "KPI definitions", paragraph "Terms used below." | – |
 | `kpi_definitions.json` | `targets` (3 / 14 / 30 days, not MOH standards) | Spec, "KPI definitions", paragraph "Waiting-time targets" | Targets equal `nabdh_settings.json` and `engine.py` |
 | `kpi_summary.json` | `value` for KPIs 1–12 | `engine.py` `kpis()` run on `data/phase1/nabdh_referrals.csv` | Must equal the approved results in the Phase 1 validation report (10,000 · 94.0% · 6.0% · 1 day · 17 days · 42 days · 68.6% · 645 · 40 · 79.0% · 5.6% · 4.1%) |
@@ -28,6 +29,7 @@ Nothing on the website is written by hand where a definition, formula, number, t
 | Home: three KPI tiles (labels, Arabic names, values, date notes) | KPI table names; `engine.py` values; date window column; settings reporting date |
 | Methodology: Dataset design | Spec, "Synthetic dataset design" (paragraphs "The dataset holds", "Because every step"); seed from `scripts/generate.py` `SEED` |
 | Methodology: KPI definitions, terms, targets | Spec, "KPI definitions" |
+| Methodology: KPI explanations in Arabic | `data/spec/arabic_kpi_explanations_rev2.json` (approved revision 2) |
 | Methodology: Why medians and event dates | Spec, "KPI definitions" ("Why the median", "Why each KPI") |
 | Methodology: Open backlog stages | Spec, "KPI definitions", backlog stage table and the open_age_days paragraph |
 | Methodology: Rolling periods | Spec, "Reporting date and rolling periods" |
@@ -47,6 +49,6 @@ These parts are descriptive copy, not definitions, and do not state any number, 
 
 The Platform mock-ups are drawings of the planned layout. They contain no numbers and are labelled "Design mock-up, not live data".
 
-## Not added
+## Arabic KPI explanations
 
-The approved files contain Arabic KPI **names** but no Arabic **explanations** of the KPIs. To avoid inventing definitions, Phase 2 shows the approved Arabic names and the Arabic terms already in the spec. Arabic explanations need approved wording first.
+The approved Phase 1 files hold the Arabic KPI names only. The Arabic explanations were drafted afterwards, revised once, and approved by the project owner on 11 Dec 2026 (revision 2). They restate the approved formulas, denominators and date windows, and change none of them. The approved Arabic headings for KPIs 4 and 7 are kept unchanged in this phase.

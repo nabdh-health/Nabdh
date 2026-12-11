@@ -16,7 +16,7 @@ site/                   the public website (Netlify publishes only this folder, 
   data/                 JSON generated from the Phase 1 files (do not edit by hand)
   downloads/            referrals CSV and Phase 1 workbook (identical to data/phase1)
 data/phase1/            the approved Phase 1 files, unchanged
-data/spec/              word-for-word snapshot of the approved specification
+data/spec/              word-for-word snapshot of the approved specification, and the approved Arabic KPI explanations
 scripts/                Phase 1 scripts (unchanged) + build_site_data.py + extract_spec_snapshot.py
 docs/TRACEABILITY.md    the exact source of every definition, number and statement on the site
 ```

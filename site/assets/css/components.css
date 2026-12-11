@@ -128,3 +128,18 @@ ul.plain, ol.plain, ol.steps-rule { padding-left: 1.3rem; } ul.plain li, ol.plai
 .footer-bottom { margin-top: var(--s-4); padding-top: var(--s-2); border-top: 1px solid rgba(220,229,218,0.25); font-size: var(--fs-0); }
 
 @media print { .site-header, .nav-toggle { display: none; } .site-footer { background: none; color: var(--ink); } }
+
+/* Arabic KPI explanations (right-to-left) */
+.ar-terms, .ar-card { font-family: var(--font-ar); }
+.ar-terms { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s-2) var(--s-3); margin-block: var(--s-2) var(--s-3); }
+.ar-terms h3 { font-family: var(--font-ar); font-size: 1.15rem; }
+.ar-terms ul { margin: 0; padding-inline-start: 1.3rem; }
+.ar-terms li { margin-bottom: 0.4rem; line-height: 1.8; }
+.ar-grid { display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.ar-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s-3); border-inline-start: 4px solid var(--botanical); line-height: 1.85; }
+.ar-card h3 { font-family: var(--font-ar); font-size: 1.15rem; font-weight: 600; margin-bottom: var(--s-1); }
+.ar-card h3 .num { color: var(--muted); }
+.ar-card h3 .en { display: block; font-family: var(--font-body); font-size: var(--fs-0); color: var(--muted); font-weight: 500; text-align: start; }
+.ar-card dl { margin: 0; }
+.ar-card dt { font-weight: 600; color: var(--forest); margin-top: var(--s-1); }
+.ar-card dd { margin: 0; }

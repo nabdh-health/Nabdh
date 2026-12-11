@@ -47,6 +47,8 @@ APPROVED_SHA256 = {
     "site/downloads/NABDH_Phase1_Workbook.xlsx": "46358e464c0e8e5200f59358606b5aad122a7642725fc56bedb5bf03f551d733",
     "site/data/nabdh_settings.json": "356ed01f424211c0ae49a22308e81e885b74a0f990fb75996bfc699ad01275ec",
 }
+# Approved after Phase 1 (11 Dec 2026): Arabic KPI explanations, revision 2. Checksum added once the file was saved.
+APPROVED_SHA256["data/spec/arabic_kpi_explanations_rev2.json"] = "7bb420f91e006fd67d2aee9760d4adbfaa7abd55ff278a6bd83c43aef2a312da"
 
 # Approved KPI results: Phase 1 validation report, "KPI results" table (11 Dec 2026),
 # default period 1 Dec 2025 - 30 Nov 2026, compared after rounding to 1 decimal.
@@ -163,6 +165,24 @@ for row in kt["rows"][1:]:
         fail(f"KPI {n}: spec name '{row[1]}' does not line up with engine key '{engine_key}'")
     kpi_defs.append({"id": n, "name": row[1], "name_ar": row[2], "formula": row[3], "denominator": row[4],
                      "date_window": row[5], "engine_key": engine_key})
+
+# Arabic KPI explanations (approved revision 2) --------------------------------
+AR_FILE = ROOT / "data" / "spec" / "arabic_kpi_explanations_rev2.json"
+AREX = json.loads(AR_FILE.read_text(encoding="utf-8"))
+if [k["id"] for k in AREX["kpis"]] != list(range(1, 13)):
+    fail("Arabic explanations must cover KPIs 1-12 in order")
+for d, a in zip(kpi_defs, AREX["kpis"]):
+    if (a["name"], a["name_ar"]) != (d["name"], d["name_ar"]):
+        fail(f"KPI {d['id']}: Arabic explanation names {a['name']!r}/{a['name_ar']!r} differ from the spec")
+    d["explanation_ar"] = {"measures": a["measures"], "calculation": a["calculation"], "meaning": a["meaning"],
+                           "source": f"data/spec/arabic_kpi_explanations_rev2.json (approved {AREX['approved']})"}
+# Targets quoted in the Arabic wording must equal the settings
+_t = AREX["kpis"][6]["calculation"]
+for word, key in [("عاجلة %d أيام", "target_urgent_days"), ("شبه عاجلة %d يوماً", "target_semi_urgent_days"), ("روتينية %d يوماً", "target_routine_days")]:
+    if word % ST[key] not in _t:
+        fail(f"KPI 7 Arabic wording does not state {key} = {ST[key]}")
+if "(%d أيام)" % ST["target_urgent_days"] not in AREX["kpis"][8]["calculation"]:
+    fail("KPI 9 Arabic wording does not state the urgent target from settings")
 
 # Alert rules -----------------------------------------------------------------
 at = table("Alert rules and recommendations", "#")
@@ -299,6 +319,21 @@ def kpi_table():
             f"</tr></thead><tbody>{rows}</tbody></table></div>")
 
 
+def arabic_explanations():
+    terms = "".join(f"<li>{('<strong>' + e(t['term']) + ':</strong> ') if t['term'] else ''}{e(t['text'])}</li>" for t in AREX["terms"])
+    cards = ""
+    for d in kpi_defs:
+        x = d["explanation_ar"]
+        cards += (f'<article class="ar-card" lang="ar" dir="rtl"><h3><span class="num">{d["id"]}.</span> {e(d["name_ar"])}'
+                  f'<span class="en" lang="en" dir="ltr">{e(d["name"])}</span></h3><dl>'
+                  f'<dt>ماذا يقيس</dt><dd>{e(x["measures"])}</dd><dt>الحساب</dt><dd>{e(x["calculation"])}</dd>'
+                  f'<dt>معناه تشغيلياً</dt><dd>{e(x["meaning"])}</dd></dl></article>')
+    return (f'<div class="ar-terms" lang="ar" dir="rtl"><h3>مصطلحات مشتركة</h3><ul>{terms}</ul></div>'
+            f'<div class="ar-grid">{cards}</div>'
+            f'<p class="source">Source: {e(AREX["document"])}, revision {AREX["revision"]}, approved {AREX["approved"]}. '
+            "Each explanation restates the approved formula, denominator and date window above; English definitions remain the reference.</p>")
+
+
 SEV = {"Critical": "critical", "Warning": "warning", "Info": "info"}
 
 
@@ -374,6 +409,7 @@ methodology = {
     "terms": p_html(para("KPI definitions", "Terms used below."), "Terms used below."),
     "kpi-table": kpi_table() + p_html(para("KPI definitions", "The other filters"))
     + cite(kt["source"]) + '<p class="source">Arabic names cross-checked with the Phase 1 workbook script (scripts/build_workbook.py).</p>',
+    "kpi-arabic": arabic_explanations(),
     "why": p_html(para("KPI definitions", "Why the median"), "Why the median, not the average.")
     + p_html(para("KPI definitions", "Why each KPI"), "Why each KPI has its own date window.")
     + cite(para("KPI definitions", "Why the median")["source"]),
