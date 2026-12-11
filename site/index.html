@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NABDH · Referral and waiting-time intelligence</title>
+<meta name="description" content="NABDH shows hospital teams where referrals are waiting too long, flags overdue urgent referrals, and recommends what to do next. Synthetic data only.">
+<meta name="theme-color" content="#1F3D2B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NABDH">
+<meta property="og:title" content="NABDH · Referral and waiting-time intelligence">
+<meta property="og:description" content="NABDH shows hospital teams where referrals are waiting too long, flags overdue urgent referrals, and recommends what to do next. Synthetic data only.">
+<meta property="og:image" content="/assets/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=2">
+<link rel="stylesheet" href="/assets/css/base.css?v=2">
+<link rel="stylesheet" href="/assets/css/components.css?v=2">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="container nav" aria-label="Main">
+    <a class="brand" href="/index.html"><img src="/assets/img/logo.svg" alt="" width="32" height="32"><span>NABDH</span><span class="ar" lang="ar">نبض</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list"><span class="nav-toggle-bars" aria-hidden="true"></span>Menu</button>
+    <ul class="nav-list" id="nav-list">
+      <li><a href="/index.html" aria-current="page">Home</a></li>
+      <li><a href="/platform.html">Platform</a></li>
+      <li><a href="/dashboard.html">Dashboard<span class="soon">Soon</span></a></li>
+      <li><a href="/alerts.html">Alerts<span class="soon">Soon</span></a></li>
+      <li><a href="/methodology.html">Methodology</a></li>
+      <li><a href="/integration.html">Integration<span class="soon">Soon</span></a></li>
+      <li><a href="/about.html">About</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">Healthcare Intelligence Platform</p>
+    <h1>See where referrals are waiting too long</h1>
+    <p class="ar-title" lang="ar" dir="rtl">نبض: ذكاء الإحالات وأوقات الانتظار</p>
+    <p class="lead">NABDH shows hospital teams where referrals are waiting too long, flags overdue urgent referrals, and recommends what to do next. The MVP covers referral and waiting-time performance, built on a synthetic dataset of 10,000 referrals.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/platform.html">Explore the platform</a>
+      <a class="btn btn-ghost" href="/methodology.html">Read the methodology</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" aria-labelledby="kpi-heading">
+  <div class="container">
+    <h2 id="kpi-heading" class="visually-hidden">Headline KPIs</h2>
+    <div class="kpi-grid">
+<!-- BEGIN generated:kpi-headline -->
+<article class="kpi-tile" data-kpi="1"><p class="kpi-label">Total referrals</p><p class="kpi-value">10,000</p><span lang="ar" dir="rtl" class="ar">إجمالي الإحالات</span><p class="kpi-note">Referrals dated 1 Dec 2025 to 30 Nov 2026</p></article>
+<article class="kpi-tile" data-kpi="8"><p class="kpi-label">Open backlog</p><p class="kpi-value">645</p><span lang="ar" dir="rtl" class="ar">الإحالات المفتوحة</span><p class="kpi-note">Point in time on 30 Nov 2026</p></article>
+<article class="kpi-tile" data-kpi="9"><p class="kpi-label">Overdue urgent referrals</p><p class="kpi-value">40</p><span lang="ar" dir="rtl" class="ar">الإحالات العاجلة المتأخرة</span><p class="kpi-note">Point in time on 30 Nov 2026</p></article>
+<!-- END generated:kpi-headline -->
+    </div>
+    <p class="source"><!-- BEGIN generated:kpi-asof -->
+Synthetic data. Values calculated by the Phase 1 rulebook for the reporting date 30 Nov 2026, read from the settings file.
+<!-- END generated:kpi-asof --> <a href="/methodology.html#kpis">How each KPI is defined</a>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2">
+    <div>
+      <p class="eyebrow">The problem</p>
+      <h2>Delays are found too late</h2>
+      <p>Referral delays are usually discovered late, in monthly reports, after an urgent patient has already waited too long. Teams see totals, not the specific specialty, hospital or step where the queue is stuck.</p>
+    </div>
+    <div>
+      <p class="eyebrow">The promise</p>
+      <h2>One screen, three questions</h2>
+      <p>One screen that answers three questions every morning:</p>
+      <ul class="plain">
+        <li>Which urgent referrals are overdue right now?</li>
+        <li>Where is the bottleneck?</li>
+        <li>What should we do about it?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="how-heading">
+  <div class="container">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-heading">From referral data to a suggested action</h2>
+    <ol class="steps">
+      <li><h3>Measure</h3><p>Twelve KPIs, each with one documented formula, denominator and date window, used the same way in Google Sheets and on the website.</p></li>
+      <li><h3>Detect</h3><p>Seven transparent alert rules check every referral and every specialty and hospital pair, and rank what they find as Critical, Warning or Info.</p></li>
+      <li><h3>Act</h3><p>Each alert carries one rule-based recommendation, labelled “Suggested action for review”, for the responsible manager to decide on.</p></li>
+    </ol>
+    <div class="actions"><a class="btn btn-primary" href="/platform.html">See the platform</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand">NABDH <span class="ar" lang="ar">نبض</span></p>
+      <p>A healthcare intelligence platform for referral and waiting-time performance. Built as part of an AI learning challenge.</p>
+    </div>
+    <div>
+      <p class="synthetic-notice"><strong>Synthetic data only.</strong> No real patient, person or facility appears on this site. Waiting-time targets are illustrative, not Saudi Ministry of Health (MOH) standards.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="/platform.html">Platform</a></li>
+        <li><a href="/methodology.html">Methodology</a></li>
+        <li><a href="/about.html">About the project</a></li>
+        <li><a href="https://github.com/nabdh-health/nabdh">Source code on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">NABDH is a learning project and a public demo. It is not a medical device and gives no clinical advice.</div>
+</footer>
+<script src="/assets/js/nav.js?v=2"></script>
+</body>
+</html>
